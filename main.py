@@ -32,11 +32,26 @@ def ar(text: str) -> str:
     return get_display(arabic_reshaper.reshape(text))
 
 
+class ArabicButton(Button):
+    """Button that loads the bundled font before the KV tree is created."""
+
+    def __init__(self, **kwargs):
+        super().__init__(**kwargs)
+        self.font_name = ARABIC_FONT
+
+
+class PrimaryButton(ArabicButton):
+    pass
+
+
+class SecondaryButton(ArabicButton):
+    pass
+
+
 KV = f'''
 #:import dp kivy.metrics.dp
 
-<PrimaryButton@Button>:
-    font_name: app.root.app_font
+<PrimaryButton>:
     font_size: dp(16)
     color: 1, 1, 1, 1
     background_normal: ''
@@ -45,8 +60,7 @@ KV = f'''
     height: dp(56)
     padding: dp(12), dp(8)
 
-<SecondaryButton@Button>:
-    font_name: app.root.app_font
+<SecondaryButton>:
     font_size: dp(15)
     color: 0.05, 0.23, 0.28, 1
     background_normal: ''
