@@ -30,7 +30,29 @@ jobs:
         env:
           CFLAGS: -Wno-error=implicit-function-declaration
           CXXFLAGS: -Wno-error=implicit-function-declaration
-        run: buildozer -v android debug
+        run: |
+          buildozer -v android debug || true
+          python3 - <<'PY'
+          from pathlib import Path
+          root = Path('.buildozer')
+          replacements = {
+              'read_bytes = preadv(handle->memfd, local, 1, offset);': 'read_bytes = -1; /* preadv unavailable on Android */',
+              'written = pwritev(handle->memfd, local, 1, offset);': 'written = -1; /* pwritev unavailable on Android */',
+          }
+          patched = 0
+          for path in root.rglob('*'):
+              if path.name not in ('remote_debug.h', 'remote_debugging.c'):
+                  continue
+              text = path.read_text(errors='ignore')
+              new_text = text
+              for old, new in replacements.items():
+                  new_text = new_text.replace(old, new)
+              if new_text != text:
+                  path.write_text(new_text)
+                  patched += 1
+          print(f'Patched CPython Android remote debug sources: {patched}')
+          PY
+          buildozer -v android debug
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
