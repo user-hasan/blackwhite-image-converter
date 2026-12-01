@@ -3,9 +3,9 @@ title = محول الصور أبيض وأسود
 package.name = blackwhiteconverter
 package.domain = org.aboodali
 source.dir = .
-source.include_exts = py,png,jpg,jpeg,kv,atlas,md
-version = 1.0.0
-requirements = python3==3.14.2,kivy,pillow
+source.include_exts = py,png,jpg,jpeg,kv,atlas,md,ttf
+version = 2.0.0
+requirements = python3==3.14.2,kivy,pillow,plyer,arabic-reshaper,python-bidi
 orientation = portrait
 fullscreen = 0
 android.api = 35
