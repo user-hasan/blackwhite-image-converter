@@ -5,7 +5,7 @@ package.domain = org.aboodali
 source.dir = .
 source.include_exts = py,png,jpg,jpeg,kv,atlas,md
 version = 1.0.0
-requirements = python3==3.13.1,kivy,pillow
+requirements = python3==3.14.2,kivy,pillow
 orientation = portrait
 fullscreen = 0
 android.api = 35
