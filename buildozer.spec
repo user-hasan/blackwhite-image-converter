@@ -14,6 +14,7 @@ android.ndk = 25b
 android.accept_sdk_license = True
 android.permissions = READ_MEDIA_IMAGES,READ_EXTERNAL_STORAGE,WRITE_EXTERNAL_STORAGE
 android.archs = arm64-v8a,armeabi-v7a
+android.add_compile_args = -Wno-error=implicit-function-declaration
 
 [buildozer]
 log_level = 2
